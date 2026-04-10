@@ -4,5 +4,5 @@ name: demo4
 services:  
   app:
     language: dotnet
-    project: ./AppHost/AppHost.csproj
+    project: ./AppHost.cs
     host: containerapp

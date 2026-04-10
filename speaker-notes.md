@@ -12,16 +12,17 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ### What to Do:
 
-1. **Add Aspire Projects to Solution**
-   - Add new `AppHost` project
+1. **Add Aspire to Solution**
+   - Create a single-file `AppHost.cs` at the solution root (no separate project needed!)
    - Add new `ServiceDefaults` project
 
 2. **Install NuGet Packages**
 
-   **AppHost.csproj:**
-   ```xml
-   <Sdk Name="Aspire.AppHost.Sdk" Version="13.2.2" />
-   <PackageReference Include="Aspire.Hosting.AppHost" Version="13.2.2" />
+   **AppHost.cs** uses directives instead of a .csproj:
+   ```csharp
+   #:sdk Aspire.AppHost.Sdk@13.2.2
+   #:project ./Api/Api.csproj
+   #:project ./MyWeatherHub/MyWeatherHub.csproj
    ```
 
    **ServiceDefaults.csproj:**
@@ -49,8 +50,12 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    - Add `builder.AddServiceDefaults();` after creating builder  
    - Add `app.MapDefaultEndpoints();` before mapping API endpoints
 
-5. **Create AppHost.cs**
+5. **Create AppHost.cs** (single file at solution root — no AppHost project needed!)
    ```csharp
+   #:sdk Aspire.AppHost.Sdk@13.2.2
+   #:project ./Api/Api.csproj
+   #:project ./MyWeatherHub/MyWeatherHub.csproj
+
    var builder = DistributedApplication.CreateBuilder(args);
 
    var theApi = builder.AddProject<Projects.Api>("api");
@@ -62,9 +67,11 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
    builder.Build().Run();
    ```
+   Run with: `dotnet run --file AppHost.cs` or `aspire run AppHost.cs`
 
 **Key Demo Points:**
 - Show Aspire dashboard launching
+- Highlight the simplicity of a single-file AppHost — no extra project!
 - Highlight service discovery working between web and API
 - Show telemetry and logging in the dashboard
 
@@ -94,7 +101,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
            });
    ```
 
-3. Add ExternalServiceResource to AppHost.cs
+3. **Update AppHost.cs** - Add external service and health check
 
     ```csharp
        var nws = builder.AddExternalService("nws", "https://api.weather.gov");
@@ -120,18 +127,14 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.2" />
    ```
 
-   **AppHost.csproj:**
-   ```xml
-   <PackageReference Include="Aspire.Hosting.Redis" Version="13.2.2" />
+   **AppHost.cs** — Add Redis hosting package directive:
+   ```csharp
+   #:package Aspire.Hosting.Redis@13.2.2
    ```
 
 2. **Update AppHost.cs**
    - Add Redis resource (external NWS service already exists from Demo1):
    ```csharp
-   var builder = DistributedApplication.CreateBuilder(args);
-
-   var nws = builder.AddExternalService("nws", "https://api.weather.gov");
-
    var redis = builder.AddRedis("cache");
 
    var theApi = builder.AddProject<Projects.Api>("api")
@@ -139,13 +142,6 @@ The demo showcases building a weather application called MyWeatherHub using .NET
        .WithReference(redis)
        .WaitFor(redis)
        .WithReference(nws);
-
-   var theWeb = builder.AddProject<Projects.MyWeatherHub>("web")
-       .WaitFor(theApi)
-       .WithReference(theApi)
-       .WithExternalHttpEndpoints();
-
-   builder.Build().Run();
    ```
 
 3. **Update Api/Program.cs** (implementation details would be in API service registration)
@@ -174,8 +170,10 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    ```
 
 2. **Update AppHost.cs**
-   - Add GitHub Model resource:
+   - Add GitHub Models hosting package directive and model resource:
    ```csharp
+   #:package Aspire.Hosting.GitHub.Models@13.2.2
+
    var ai = builder.AddGitHubModel("ai-model", "gpt-4o-mini");
 
    var theWeb = builder.AddProject<Projects.MyWeatherHub>("web")
@@ -216,7 +214,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    services:  
      app:
        language: dotnet
-       project: ./AppHost/AppHost.csproj
+       project: ./AppHost.cs
        host: containerapp
    ```
 
@@ -246,6 +244,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ### Key Talking Points:
 
+- **Single-File AppHost**: No separate project needed — just a `.cs` file with `#:sdk` and `#:package` directives
 - **Service Discovery**: No more hardcoded URLs
 - **Observability**: Built-in telemetry, logging, and metrics
 - **Resource Management**: Automatic container orchestration
