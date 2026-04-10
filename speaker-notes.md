@@ -20,19 +20,19 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
    **AppHost.csproj:**
    ```xml
-   <Sdk Name="Aspire.AppHost.Sdk" Version="9.4.0" />
-   <PackageReference Include="Aspire.Hosting.AppHost" Version="9.4.0" />
+   <Sdk Name="Aspire.AppHost.Sdk" Version="13.2.2" />
+   <PackageReference Include="Aspire.Hosting.AppHost" Version="13.2.2" />
    ```
 
    **ServiceDefaults.csproj:**
    ```xml
-   <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.7.0" />
-   <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="9.4.0" />
-   <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.12.0" />
-   <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.12.0" />
-   <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.12.0" />
-   <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.12.0" />
-   <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.12.0" />
+   <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.4.0" />
+   <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.4.0" />
+   <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.15.2" />
+   <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.15.2" />
+   <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.15.1" />
+   <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.15.0" />
+   <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.15.0" />
    ```
 
 3. **Add Project References**
@@ -117,12 +117,12 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    
    **Api.csproj:**
    ```xml
-   <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="9.4.0" />
+   <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.2" />
    ```
 
    **AppHost.csproj:**
    ```xml
-   <PackageReference Include="Aspire.Hosting.Redis" Version="9.4.0" />
+   <PackageReference Include="Aspire.Hosting.Redis" Version="13.2.2" />
    ```
 
 2. **Update AppHost.cs**
@@ -168,9 +168,9 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    
    **MyWeatherHub.csproj:**
    ```xml
-   <PackageReference Include="Aspire.Azure.AI.Inference" Version="9.4.0-preview.1.25378.8" />
-   <PackageReference Include="Microsoft.Extensions.AI" Version="9.7.1" />
-   <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.7.1-preview.1.25365.4" />
+   <PackageReference Include="Aspire.Azure.AI.Inference" Version="13.2.2-preview.1.26207.2" />
+   <PackageReference Include="Microsoft.Extensions.AI" Version="10.4.1" />
+   <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.4.1" />
    ```
 
 2. **Update AppHost.cs**
@@ -272,7 +272,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ## Prerequisites for Demo
 
-- .NET 9 SDK installed
+- .NET 10 SDK installed
 - Docker Desktop running
 - Visual Studio 2022 or VS Code with C# extension
 - Azure CLI (for deployment demo)
