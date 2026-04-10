@@ -6,7 +6,7 @@ This document provides step-by-step instructions for progressing through the 5 s
 
 The demo showcases building a weather application called MyWeatherHub using .NET Aspire, demonstrating the journey from a basic web application to a fully distributed, cloud-ready application with AI capabilities.
 
-## Stage 0: Start → Demo 1 (Adding Aspire)
+## Lesson 1: Aspire Basics — Service Discovery & Dashboard
 
 **Goal**: Transform a basic web application into an Aspire-enabled distributed application.
 
@@ -81,9 +81,13 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ---
 
-## Stage 1: Demo1 → Demo2 (Adding Health Checks)
+> **✅ STOP POINT** — Lesson 1 complete. Verify the Aspire dashboard shows both services running with service discovery. Demo savepoint: `demo1/`
 
-**Goal**: Add health monitoring to the API service.
+---
+
+## Lesson 2: Production Readiness — Health Monitoring
+
+**Goal**: Add NWS External Service, and health monitoring to the API service.
 
 ### What to Do:
 
@@ -113,14 +117,17 @@ The demo showcases building a weather application called MyWeatherHub using .NET
            });
    ```
 
+   4. **Update NwsManager.cs**
+   - Update NwsManager to use https://nws instead of https://api.weather.gov
 
-4. Add WithHealthCheck to AppHost.cs
 
-		```csharp
-			var theApi = builder.AddProject<Projects.Api>("api")
-			.WithHttpHealthCheck("/health")
-			.WithReference(nws);
-		```
+   5. Add WithHealthCheck to AppHost.cs
+
+         ```csharp
+            var theApi = builder.AddProject<Projects.Api>("api")
+            .WithHttpHealthCheck("/health")
+            .WithReference(nws);
+         ```
 
 **Key Demo Points:**
 
@@ -131,7 +138,48 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ---
 
-## Stage 2: Demo2 → Demo3 (Adding Redis Cache)
+> **✅ STOP POINT** — Lesson 2 complete. Verify health checks appear in the Aspire dashboard. Demo savepoint: `demo2/`
+
+---
+
+## Lesson 2.5: Break It — Debugging with Health Checks & Copilot
+
+**Goal**: Demonstrate the value of health checks by intentionally breaking the app, then use Copilot with Aspire agent config to diagnose and fix the problem.
+
+### What to Do:
+
+1. **Break the NWS URL**
+   - In `apphost.cs`, change the NWS URL from `https://api.weather.gov` to the **incorrect** `https://api.weather.com`
+   - Run the app and observe
+
+2. **Show the Failure**
+   - Open the Aspire dashboard
+   - Show the health check status — the NWS health check should now show as **Unhealthy**
+   - Navigate to the weather page and show the broken experience
+
+3. **Use Copilot + Aspire to Diagnose**
+   - Open Copilot and use the Aspire agent/skills to inspect the errors
+   - Show how Copilot can read the Aspire dashboard health status and structured logs
+   - Let Copilot identify the incorrect domain and suggest the fix
+
+4. **Fix and Verify**
+   - Apply the fix (revert to `https://api.weather.gov`)
+   - Show health checks recovering in the dashboard
+   - Confirm the app is working again
+
+**Key Demo Points:**
+- Health checks catch configuration errors before users do
+- The Aspire dashboard makes failures immediately visible
+- Copilot with Aspire skills can inspect live app state and diagnose issues
+- This is the inner-loop developer experience — break, detect, fix, verify
+
+---
+
+> **✅ STOP POINT** — Lesson 2.5 complete. Health checks are back to healthy after fixing the URL. The audience has seen the break-detect-fix cycle.
+
+---
+
+## Lesson 3: Performance — Distributed Caching with Redis
 
 **Goal**: Add Redis caching to improve API performance.
 
@@ -174,7 +222,11 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ---
 
-## Stage 3: Demo3 → Demo4 (Adding AI Capabilities)
+> **✅ STOP POINT** — Lesson 3 complete. Verify Redis container is running and caching is working. Demo savepoint: `demo3/`
+
+---
+
+## Lesson 4: Intelligence — AI Integration with GitHub Models
 
 **Goal**: Integrate AI-powered forecast summarization using GitHub Models.
 
@@ -203,14 +255,13 @@ The demo showcases building a weather application called MyWeatherHub using .NET
        .WithExternalHttpEndpoints();
    ```
 
-3. **Add New File: ForecastSummarizer.cs**
-   - Create new service class for AI-powered forecast summarization
-   - Include proper telemetry and logging
-   - Add metrics for monitoring AI usage
+3. **Copy in ForecastSummarizer.cs**
+   - Copy the finalized `ForecastSummarizer.cs` from `demo4/MyWeatherHub/` into your working `MyWeatherHub/` project
+   - Walk through the key parts: IChatClient injection, prompt structure, telemetry
 
-4. **Update MyWeatherHub/Program.cs**
-   - Register ForecastSummarizer service
-   - Configure AI client
+4. **Copy in updated Index.razor**
+   - Copy the finalized `Index.razor` from `demo4/MyWeatherHub/Components/Pages/` into your working project
+   - Highlight the AI summary display and how it calls ForecastSummarizer
 
 **Key Demo Points:**
 - Show AI integration working
@@ -220,7 +271,11 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ---
 
-## Stage 4: Demo4 → Complete (Deployment Ready)
+> **✅ STOP POINT** — Lesson 4 complete. Verify AI-powered forecast summarization is working. Demo savepoint: `demo4/`
+
+---
+
+## Lesson 5: Deployment — Azure Container Apps
 
 **Goal**: Make the application ready for Azure deployment.
 
@@ -251,16 +306,21 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ---
 
+> **✅ STOP POINT** — Lesson 5 complete. Application is deployment-ready with azure.yaml configured. Demo savepoint: `complete/`
+
+---
+
 ## Demo Flow Tips
 
 ### Recommended Demo Sequence:
 
 1. **Start with "start" folder** - Show basic web app
-2. **Move to demo1** - "Let's add Aspire!" - Show service discovery magic
-3. **Progress to demo2** - "Now let's add health monitoring"
-4. **Advance to demo3** - "Time for some caching with Redis"
-5. **Jump to demo4** - "Let's add AI to make it smart"
-6. **Finish with complete** - "And now let's deploy to Azure"
+2. **Move to Lesson 1** - "Let's add Aspire!" - Show service discovery magic
+3. **Progress to Lesson 2** - "Now let's add health monitoring"
+4. **Lesson 2.5 interlude** - "Let's break something!" - Show health checks catching a bad URL, use Copilot to fix it
+5. **Advance to Lesson 3** - "Time for some caching with Redis"
+6. **Jump to Lesson 4** - "Let's add AI to make it smart"
+7. **Finish with Lesson 5** - "And now let's deploy to Azure"
 
 ### Key Talking Points:
 
