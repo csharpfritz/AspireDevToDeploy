@@ -1,0 +1,36 @@
+{
+  "agents": {
+    "odysseus": {
+      "persistent_name": "Odysseus",
+      "universe": "Greek Mythology",
+      "role": "Lead",
+      "created_at": "2026-04-10T12:07:24Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "hephaestus": {
+      "persistent_name": "Hephaestus",
+      "universe": "Greek Mythology",
+      "role": "Backend Dev",
+      "created_at": "2026-04-10T12:07:24Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "hermes": {
+      "persistent_name": "Hermes",
+      "universe": "Greek Mythology",
+      "role": "Frontend Dev",
+      "created_at": "2026-04-10T12:07:24Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "artemis": {
+      "persistent_name": "Artemis",
+      "universe": "Greek Mythology",
+      "role": "Tester",
+      "created_at": "2026-04-10T12:07:24Z",
+      "legacy_named": false,
+      "status": "active"
+    }
+  }
+}
