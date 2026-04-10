@@ -51,6 +51,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    - Add `app.MapDefaultEndpoints();` before mapping API endpoints
 
 5. **Create AppHost.cs** (single file at solution root — no AppHost project needed!)
+
    ```csharp
    #:sdk Aspire.AppHost.Sdk@13.2.2
    #:project ./Api/Api.csproj
@@ -67,6 +68,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
    builder.Build().Run();
    ```
+
    Run with: `dotnet run --file AppHost.cs` or `aspire run AppHost.cs`
 
 **Key Demo Points:**
@@ -83,15 +85,23 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 ### What to Do:
 
-1. **Install NuGet Package**
+
+1. **Update AppHost.cs** - Add external service and health check
+
+    ```csharp
+       var nws = builder.AddExternalService("nws", "https://api.weather.gov");
+    ```
+
+2. **Install NuGet Package**
    
    **Api.csproj:**
    ```xml
    <PackageReference Include="AspNetCore.HealthChecks.Uris" Version="9.0.0" />
    ```
 
-2. **Update Api/Program.cs**
+3. **Update Api/Program.cs**
    - Add health check configuration after `builder.AddServiceDefaults()`:
+
    ```csharp
    builder.Services.AddHealthChecks()
        .AddUrlGroup(new Uri("https://nws"), "NWS Weather API", HealthStatus.Unhealthy,
@@ -101,13 +111,9 @@ The demo showcases building a weather application called MyWeatherHub using .NET
            });
    ```
 
-3. **Update AppHost.cs** - Add external service and health check
-
-    ```csharp
-       var nws = builder.AddExternalService("nws", "https://api.weather.gov");
-    ```
 
 **Key Demo Points:**
+
 - Show health check endpoint working
 - Demonstrate health status in Aspire dashboard
 - Show what happens when external dependency is unhealthy
@@ -121,13 +127,15 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 ### What to Do:
 
 1. **Install NuGet Packages**
-   
+
    **Api.csproj:**
+
    ```xml
    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.2" />
    ```
 
    **AppHost.cs** — Add Redis hosting package directive:
+
    ```csharp
    #:package Aspire.Hosting.Redis@13.2.2
    ```
