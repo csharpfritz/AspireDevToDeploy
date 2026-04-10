@@ -226,3 +226,36 @@ The capital O in `AppHOst` causes F5 debugging to fail in VSCode.
 **Implementation:** Odysseus implemented pedagogical restructuring (Lesson headers, stop-point markers) while respecting this constraint — restructuring for narrative clarity without adding curriculum apparatus (learning objectives, transition scripts, fallback sections).
 
 **Outcome:** Speaker-notes.md maintains technical focus while providing presenter with clear checkpoint waypoints for live demo validation.
+
+---
+
+### 9. Lesson 2.5: Break-and-Fix Demonstration Segment (Priority 1 — NEW)
+
+**Date:** 2026-04-10T15:12Z  
+**Owner:** Odysseus (Lead Architect)  
+**Status:** Implemented  
+**Severity:** Demo content addition
+
+**Directive:** Add a new Lesson 2.5 segment between Lesson 2 (Health Monitoring) and Lesson 3 (Redis Caching) where we intentionally break the NWS URL (change to incorrect domain), demonstrate health check failure detection, then use Copilot with Aspire agent capabilities to diagnose and fix the issue.
+
+**Rationale:** User request (Jeffrey T. Fritz) — showcase real-world debugging workflow, demonstrate health check value, and integrate Copilot+Aspire for inner-loop development.
+
+**Implementation:**
+- Added Lesson 2.5: Break It — Debugging with Health Checks & Copilot to speaker-notes.md
+- 4-step demonstration: (1) break URL, (2) show failure in dashboard, (3) use Copilot+Aspire to diagnose, (4) fix and verify
+- Includes ✅ STOP POINT marker for checkpoint validation
+- No changes required to demo folders; segment exists as presenter instructions
+
+**Lesson Sequence:**
+- Lesson 1: Aspire Basics – Service Discovery & Orchestration
+- Lesson 2: Production Readiness – Health Monitoring
+- **Lesson 2.5: Break It – Debugging with Health Checks & Copilot** (NEW)
+- Lesson 3: Performance – Distributed Caching
+- Lesson 4: Intelligence – AI Integration
+- Lesson 5: Deployment – Cloud Ready
+
+**Impact:**
+- Extends demo from 4 to 5 lessons with natural break-and-fix cycle
+- Demonstrates observability patterns in action
+- Showcases Copilot+Aspire integration for real-time diagnostics
+- Maintains narrative flow from demo2 → demo3 (health check fixed by then)

@@ -5,12 +5,42 @@
 - **Stack:** .NET 10, C#, Blazor, Aspire 13.2.2, Redis, Azure Container Apps, GitHub Models AI
 - **Structure:** Progressive demo stages (start → demo1 → demo2 → demo3 → demo4 → complete)
 - **App:** MyWeatherHub — a weather application with a Blazor frontend and API backend
-- **Demo arc:** Basic web app → Add Aspire → Health checks → Redis caching → AI integration → Azure deployment
+- **Demo arc:** Basic web app → Add Aspire → Health checks → **Break-and-fix demo** → Redis caching → AI integration → Azure deployment
 - **Created:** 2026-04-10
 
 ## Learnings
 
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
+
+### 2026-04-10 (15:12 UTC): Lesson 2.5 Break-and-Fix Segment Added
+
+**Event:** Added new break-and-fix demonstration segment (Lesson 2.5) between Health Monitoring (Lesson 2) and Redis Caching (Lesson 3).
+
+**Work Completed:**
+1. Inserted Lesson 2.5: Break It — Debugging with Health Checks & Copilot into speaker-notes.md (lines 142–176)
+2. 4-step break-and-fix cycle: (1) break NWS URL to incorrect domain, (2) show health check failure in dashboard, (3) use Copilot+Aspire to diagnose, (4) fix and verify
+3. Added ✅ STOP POINT marker for checkpoint validation
+4. Lesson sequence now: Lesson 1 → 2 → **2.5 (NEW)** → 3 → 4 → 5
+
+**Pedagogical Value:**
+- Demonstrates real-world debugging workflow
+- Shows health check value in action
+- Showcases Copilot+Aspire integration for inner-loop development
+- Maintains narrative flow: break in demo2 state → fix before proceeding to demo3
+
+**Result:**
+- Presenter has break-and-fix demonstration that illustrates observability patterns
+- Copilot integration emphasized within live demo context
+- No code changes to demo folders required; segment exists as presenter instructions
+- Demo arc extended from 4 lessons to 5 lessons (still uses demo1–4 savepoints)
+
+**Files Modified:**
+- speaker-notes.md — new Lesson 2.5 section (142–176)
+
+**Documentation:**
+- Orchestration log: `.squad/orchestration-log/2026-04-10T1512-odysseus.md`
+- Session log: `.squad/log/2026-04-10T1512-breakfix-segment.md`
+- Team decisions: Decision #9 added to `.squad/decisions.md`
 
 ### 2026-04-10 (14:52 UTC): Speaker-Notes Implementation — Lesson Headers & Stop Points
 
