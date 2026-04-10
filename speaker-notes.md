@@ -14,7 +14,9 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 1. **Add Aspire to Solution**
    - Create a single-file `AppHost.cs` at the solution root (no separate project needed!)
-   - Add new `ServiceDefaults` project
+   - Add new `ServiceDefaults` project:
+     - `dotnet new aspire-servicedefaults`
+     - `dotnet sln add ServiceDefaults`
 
 2. **Install NuGet Packages**
 
@@ -112,11 +114,20 @@ The demo showcases building a weather application called MyWeatherHub using .NET
    ```
 
 
+4. Add WithHealthCheck to AppHost.cs
+
+		```csharp
+			var theApi = builder.AddProject<Projects.Api>("api")
+			.WithHttpHealthCheck("/health")
+			.WithReference(nws);
+		```
+
 **Key Demo Points:**
 
 - Show health check endpoint working
 - Demonstrate health status in Aspire dashboard
 - Show what happens when external dependency is unhealthy
+	- Health check report on the dashboard
 
 ---
 
@@ -158,6 +169,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 - Show Redis container automatically starting
 - Demonstrate caching improving response times
 - Show Redis data in Aspire dashboard
+- Show RedisInsight
 - Highlight external service reference to NWS API
 
 ---
@@ -281,7 +293,7 @@ The demo showcases building a weather application called MyWeatherHub using .NET
 
 - .NET 10 SDK installed
 - Docker Desktop running
-- Visual Studio 2022 or VS Code with C# extension
+- Visual Studio 2026 or VS Code with C# extension
 - Azure CLI (for deployment demo)
 - GitHub account with access to GitHub Models (for AI demo)
 
