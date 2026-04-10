@@ -12,6 +12,58 @@
 
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
 
+### 2026-04-10 (Evening): Speaker Notes Pedagogical Review
+
+**Event:** Structural review of speaker-notes.md to transform from disconnected change logs into continuous lesson plan.
+
+**Current State Analysis:**
+- 5 demo stages (start → demo1 → demo2 → demo3 → demo4 → complete)
+- Notes are organized as "Stage N → Stage N+1 (what changed)" rather than "Lesson N (what we're learning)"
+- Each section has steps and key demo points but lacks:
+  - Explicit learning objectives
+  - Checkpoint verification steps for presenter
+  - Narrative bridges between lessons
+  - Fallback references to demo folders
+
+**Key Findings:**
+
+1. **Narrative Gap**: Current structure teaches *features* sequentially, not *architecture comprehensively*.
+   - Audience doesn't understand why caching comes before AI, or why health checks matter.
+   - Each lesson feels disconnected from the arc.
+
+2. **No Checkpoints**: Presenter has no clear "verify this works" steps.
+   - Risk: Demo fails at checkpoint, presenter doesn't know what went wrong.
+   - Opportunity: Add tables of what to check, what to show, common Q&A.
+
+3. **Fallback Strategy Missing**: If a lesson step breaks, presenter is stranded.
+   - Solution: Add reminders at each lesson that `demoN/` folder has the completed state.
+
+4. **Strong Foundations**: Despite these gaps, the steps themselves are clear and technically accurate.
+   - Aspire patterns (AddExternalService, WithReference, MapDefaultEndpoints) are consistent.
+   - Each demo teaches exactly one concept (good pedagogical design).
+
+**Recommendations (Detailed):**
+- See decision document: `.squad/decisions/inbox/odysseus-speaker-notes-restructure.md`
+- Full structured proposal with specific examples for all 5 lessons.
+
+**Implementation Path:**
+1. Rename sections from "Stage X" to "Lesson X: [Concept]"
+2. Add structured template: objective → prerequisites → what we're building → steps → checkpoint → transition → fallback
+3. Add troubleshooting matrix for common issues at each lesson
+4. Add pre-demo checklist and transition script examples
+
+**Why This Matters:**
+- A live demo's **flow** matters as much as its **content**. If presenter can't smoothly transition or verify success, audience loses confidence.
+- Teaching demos require **narrative continuity**. "Why are we doing this?" must be clear.
+- **Checkpoints** let presenter know if they're on track and give audience time to absorb each concept.
+
+**Not Changing:**
+- Technical accuracy of steps (they're solid)
+- Demo folder structure (each is a correct savepoint)
+- Key talking points (they hit the right architectural themes)
+
+**Output:** Full detailed recommendation document written to `.squad/decisions/inbox/odysseus-speaker-notes-restructure.md`
+
 ### 2026-04-10 (Afternoon): Aspire 13.2.2 & .NET 10 Upgrade
 
 **Event:** Management directive to upgrade all demo stages to current stable versions.

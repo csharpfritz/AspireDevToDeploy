@@ -146,3 +146,66 @@ The capital O in `AppHOst` causes F5 debugging to fail in VSCode.
 - All meaningful changes require team consensus
 - Document architectural decisions here
 - Keep history focused on work, decisions focused on direction
+
+---
+
+### 6. Speaker Notes Restructuring — Pedagogy Enhancement (Priority 1)
+
+**Date:** 2026-04-10 (Evening)  
+**Owner:** Odysseus (Lead Architect)  
+**Status:** Recommended action plan  
+**Severity:** High — affects live demo flow and audience comprehension
+
+**Decision:** Restructure speaker-notes.md from disconnected change-logs into continuous lesson plan with explicit checkpoints and transitions.
+
+**Context:** Current structure reads "here's what changed" rather than "here's what we're building." This works for developers copying code but fails for teaching audiences lacking narrative thread, checkpoints, and transition logic.
+
+**Proposed Lesson Arc:**
+- Lesson 1: Aspire Basics – Service Discovery & Orchestration
+- Lesson 2: Production Readiness – Health Monitoring
+- Lesson 3: Performance – Distributed Caching
+- Lesson 4: Intelligence – AI Integration
+- Lesson 5: Deployment – Cloud Ready
+
+**Lesson Template Structure:**
+- Learning Objective (one sentence)
+- Prerequisites (what should be working)
+- What We're Building (2-3 sentences in user/business terms)
+- Step-by-Step Guide (existing content)
+- Checkpoint: Verify & Demonstrate (verify steps, what to show, likely questions)
+- Transition to Next Lesson (brief preview of why next concept matters)
+- Fallback (completed state is in demoN/)
+
+**Implementation Plan:**
+- Phase 1: Restructure existing content using lesson template
+- Phase 2: Add checkpoint sections and transition narratives
+- Phase 3 (Optional): Add troubleshooting tables and pre-demo checklist
+- Validation: Have Jeffrey run through updated notes before live demo
+
+**Success Criteria:**
+- Each lesson has clear learning objective
+- Each lesson has checkpoint with verification steps
+- Transitions explicitly say why next concept matters
+- Presenter can pause at any checkpoint without losing narrative flow
+- If step fails, presenter knows fallback to use (demo folder)
+- Audience leaves understanding full architecture journey
+
+**Impact:**
+- Presenter confidence: Clearer structure, explicit checkpoints, rehearsable flow
+- Audience comprehension: Narrative continuity instead of disconnected snapshots
+- Reusability: Notes become teaching template for other Aspire demos
+
+---
+
+### 7. User Directive — Single-File AppHost Strategy (Priority 2)
+
+**Date:** 2026-04-10T12:35Z  
+**Owner:** Jeffrey T. Fritz (via Copilot)  
+**Status:** Captured for team memory  
+**Severity:** Strategic direction
+
+**Directive:** Use the single-file AppHost strategy with Aspire. Eliminate the separate AppHost project — inline the orchestration into the main project or use the new simplified hosting model.
+
+**Rationale:** User request — captured as team strategic input.
+
+**Implications:** Consider for future refactoring phases; not applicable to current demo progression.
