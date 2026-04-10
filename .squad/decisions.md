@@ -209,3 +209,20 @@ The capital O in `AppHOst` causes F5 debugging to fail in VSCode.
 **Rationale:** User request — captured as team strategic input.
 
 **Implications:** Consider for future refactoring phases; not applicable to current demo progression.
+
+---
+
+### 8. User Directive — Speaker-Notes Technical Direction (Priority 1)
+
+**Date:** 2026-04-10T14:52Z  
+**Owner:** Jeffrey T. Fritz (via Copilot)  
+**Status:** Implemented  
+**Severity:** Guidance correction
+
+**Directive:** Speaker-notes.md should remain a technical direction guide for live-coding, not be restructured into a full lesson plan with learning objectives, transitions, fallbacks, etc.
+
+**Rationale:** User request — the document's purpose is to help the presenter during live-coding, not to be a curriculum document.
+
+**Implementation:** Odysseus implemented pedagogical restructuring (Lesson headers, stop-point markers) while respecting this constraint — restructuring for narrative clarity without adding curriculum apparatus (learning objectives, transition scripts, fallback sections).
+
+**Outcome:** Speaker-notes.md maintains technical focus while providing presenter with clear checkpoint waypoints for live demo validation.

@@ -12,6 +12,35 @@
 
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
 
+### 2026-04-10 (14:52 UTC): Speaker-Notes Implementation — Lesson Headers & Stop Points
+
+**Event:** Implemented pedagogical restructuring of speaker-notes.md respecting user's technical-focus constraint.
+
+**Work Completed:**
+1. Renamed all 5 section headers from Stage-based format to Lesson-based format (Lesson 1–5)
+2. Added 5 explicit stop-point markers (✅ STOP POINT) with verification checkpoints
+3. Updated Demo Flow Tips with checkpoint validation language
+4. Maintained technical accuracy and live-coding focus (no curriculum apparatus added)
+
+**Implementation Strategy:**
+- Respected user directive (2026-04-10T14:52Z) that notes should remain technical direction guide, not curriculum document
+- Added pedagogical structure (Lesson framing, checkpoints) without curriculum elements (objectives, transitions, fallbacks)
+- Each lesson now has clear verification steps for presenter to validate progress during live demo
+
+**Result:**
+- Presenter has clear waypoints for checkpoint validation
+- Lesson framing provides narrative continuity for audience
+- Document maintains technical focus as intended
+- User feedback integrated: single-file AppHost strategy confirmed in Lesson 1
+
+**Files Modified:**
+- speaker-notes.md — restructured with lesson format and stop-point markers
+
+**Documentation:**
+- Orchestration log: `.squad/orchestration-log/2026-04-10T1452-odysseus.md`
+- Session log: `.squad/log/2026-04-10T1452-speaker-notes-lesson-headers.md`
+- Team decisions: Decision #8 added to `.squad/decisions.md`
+
 ### 2026-04-10 (Evening): Speaker Notes Pedagogical Review
 
 **Event:** Structural review of speaker-notes.md to transform from disconnected change logs into continuous lesson plan.
