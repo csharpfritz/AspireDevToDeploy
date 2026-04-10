@@ -2,7 +2,7 @@
 
 - **Owner:** Jeffrey T. Fritz
 - **Project:** AspireDevToDeploy — A live training demo teaching .NET Aspire from dev to deployment
-- **Stack:** .NET 9, C#, Blazor, Aspire 9.4, Redis, Azure Container Apps, GitHub Models AI
+- **Stack:** .NET 10, C#, Blazor, Aspire 13.2.2, Redis, Azure Container Apps, GitHub Models AI
 - **Structure:** Progressive demo stages (start → demo1 → demo2 → demo3 → demo4 → complete)
 - **App:** MyWeatherHub — a weather application with a Blazor frontend and API backend
 - **Demo arc:** Basic web app → Add Aspire → Health checks → Redis caching → AI integration → Azure deployment
@@ -12,7 +12,31 @@
 
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
 
-### 2026-04-10: Team Project Review
+### 2026-04-10 (Afternoon): Aspire 13.2.2 & .NET 10 Upgrade
+
+**Event:** Management directive to upgrade all demo stages to current stable versions.
+
+**Changes Implemented:**
+- All 22 .csproj files updated across 6 stages
+- Target framework: .NET 9 → .NET 10 (required for Aspire 13.x)
+- Aspire: 9.4.0 → 13.2.2 (current stable)
+- Microsoft.Extensions: 9.x → 10.x
+- OpenTelemetry: 1.12.0 → 1.15.x
+- Blazor packages: 9.0.x → 10.0.5
+
+**Impact on Architectural Decisions:**
+- Aspire 13.2.2 API is fully backward-compatible with 9.4.0
+- No code changes needed in AppHost.cs or service registration patterns
+- AddExternalService(), WithReference(), MapDefaultEndpoints() remain unchanged
+- Service discovery pattern (https+http://api) persists across all versions
+
+**Build Status:** All 6 stages compile successfully (0 errors)
+
+**Documentation:**
+- speaker-notes.md updated with new versions and .NET 10 prerequisite
+- Prerequisite section now specifies ".NET 10 SDK required"
+
+**Supersedes:** Prior decision to maintain Aspire 9.4.0 for stability. Version decision documented in decisions.md as decision #4.
 
 **Event:** Full team code review and reliability verification by Odysseus, Hephaestus, Hermes, and Artemis.
 

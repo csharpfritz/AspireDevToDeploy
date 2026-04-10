@@ -2,7 +2,7 @@
 
 - **Owner:** Jeffrey T. Fritz
 - **Project:** AspireDevToDeploy — A live training demo teaching .NET Aspire from dev to deployment
-- **Stack:** .NET 9, C#, Blazor, Aspire 9.4, Redis, Azure Container Apps, GitHub Models AI
+- **Stack:** .NET 10, C#, Blazor, Aspire 13.2.2, Redis, Azure Container Apps, GitHub Models AI
 - **Structure:** Progressive demo stages (start → demo1 → demo2 → demo3 → demo4 → complete)
 - **App:** MyWeatherHub — a weather application with a Blazor frontend and API backend
 - **Demo arc:** Basic web app → Add Aspire → Health checks → Redis caching → AI integration → Azure deployment
@@ -12,7 +12,24 @@
 
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
 
-### 2026-04-10: Team Project Review
+### 2026-04-10 (Afternoon): Aspire 13.2.2 & .NET 10 Upgrade
+
+**Event:** Backend infrastructure upgrade to current stable versions.
+
+**Changes:**
+- Framework: .NET 9 → .NET 10 (required for Aspire 13.x)
+- Aspire: 9.4.0 → 13.2.2
+- Blazor packages: 9.0.x → 10.0.5 (no component code changes needed)
+
+**Frontend Impact:** None
+- QuickGrid and ApiDescription.Client updated to 10.0.5
+- All Blazor component logic remains unchanged
+- HTTP client abstraction (NwsManager) persists unchanged
+- AI integration (ForecastSummarizer) operates identically
+
+**Build Status:** All stages compile successfully with updated framework
+
+**Note for QA:** Re-verify all 6 stages with new .NET 10 runtime to confirm no behavioral changes.
 
 **Event:** Full team code review and reliability verification by Odysseus, Hephaestus, Hermes, and Artemis.
 

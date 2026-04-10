@@ -76,7 +76,44 @@ The capital O in `AppHOst` causes F5 debugging to fail in VSCode.
 
 ---
 
-### 4. Architectural Improvements (Priority 1-4)
+### 4. Aspire & Framework Version (Priority 1 — DECISION)
+
+**Date:** 2026-04-10  
+**Owner:** Hephaestus (Backend) / Jeff (Management Override)  
+**Status:** Implemented  
+**Severity:** Infrastructure upgrade
+
+**Decision:** Upgrade all demo stages from Aspire 9.4.0 to Aspire 13.2.2 and .NET 9 to .NET 10.
+
+**Rationale:**
+- Aspire 13.2.2 is current stable (9.4.0 is out of support as of Sept 2025)
+- .NET 10 is prerequisite for Aspire 13.x
+- API surface is backward-compatible; no code changes needed
+- Demonstrates modern production stack to training audience
+
+**Scope:**
+- 22 .csproj files updated across all 6 stages (start → complete)
+- Target framework: net9.0 → net10.0
+- All Aspire packages: 9.4.0 → 13.2.2 (except Aspire.Azure.AI.Inference remains preview)
+- Microsoft.Extensions: 9.x → 10.x
+- OpenTelemetry: 1.12.0 → 1.15.x
+- Blazor packages: 9.0.x → 10.0.5
+
+**Build Status:**
+- All 6 stages compile successfully (0 errors)
+- Pre-existing warnings unchanged (CS9113, WithOpenApi deprecation)
+- No regressions
+
+**Documentation:**
+- speaker-notes.md updated with new version numbers and .NET 10 prerequisite
+- No code logic changes in any stage (AppHost patterns remain identical)
+
+**Implementation Date:** 2026-04-10 (~615s)  
+**Supersedes:** Prior decision to maintain Aspire 9.4.0 for stability (decision #4, pre-upgrade context)
+
+---
+
+### 5. Architectural Improvements (Priority 1-4)
 
 **Date:** 2026-04-10  
 **Owner:** Odysseus (Lead Architect)  
@@ -100,7 +137,6 @@ The capital O in `AppHOst` causes F5 debugging to fail in VSCode.
 10. Consider preview environment workflow for GitHub Actions
 
 **Other Findings:**
-- Aspire Version: Keep 9.4.0 for demo stability (9.4 is current LTS target, 13.x requires .NET 10)
 - Demo Arc: Pedagogically sound and clean
 - Observability: Custom telemetry properly integrated
 - Resilience: Standard resilience handler configured

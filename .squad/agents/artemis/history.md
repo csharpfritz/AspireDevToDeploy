@@ -2,7 +2,7 @@
 
 - **Owner:** Jeffrey T. Fritz
 - **Project:** AspireDevToDeploy — A live training demo teaching .NET Aspire from dev to deployment
-- **Stack:** .NET 9, C#, Blazor, Aspire 9.4, Redis, Azure Container Apps, GitHub Models AI
+- **Stack:** .NET 10, C#, Blazor, Aspire 13.2.2, Redis, Azure Container Apps, GitHub Models AI
 - **Structure:** Progressive demo stages (start → demo1 → demo2 → demo3 → demo4 → complete)
 - **App:** MyWeatherHub — a weather application with a Blazor frontend and API backend
 - **Demo arc:** Basic web app → Add Aspire → Health checks → Redis caching → AI integration → Azure deployment
@@ -10,7 +10,24 @@
 
 ## Learnings
 
-### 2026-04-10: Team Project Review
+### 2026-04-10 (Afternoon): Aspire 13.2.2 & .NET 10 Upgrade
+
+**Event:** Framework and runtime upgrade to current stable versions.
+
+**Changes:**
+- Target framework: .NET 9 → .NET 10 (required)
+- Aspire: 9.4.0 → 13.2.2 (current stable)
+- 22 .csproj files updated across all 6 stages
+
+**QA Actions Required:**
+- Re-verify all 6 stages build and run with .NET 10 runtime
+- Test Docker dependency (demo3 Redis) with new framework
+- Confirm GitHub token integration (demo4 AI) operational under new versions
+- Port conflict verification recommended if running multiple stages
+
+**Build Status:** Confirmed all stages compile (0 errors). Pre-existing warnings stable.
+
+**No Blocker Changes:** VSCode launch.json typo and health check URL issues remain unchanged by this upgrade.
 
 **Event:** Full team code review and reliability verification by Odysseus, Hephaestus, Hermes, and Artemis.
 
